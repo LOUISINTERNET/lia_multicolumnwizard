@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [3.0.1] - 2026-12-01
+
+### Fixed
+- The column `tx_lia_multicolumnwizard` of the lia_ctypes table `tx_liactypes_domain_model_ctypes` is defined only while `lia_ctypes` is installed (listener on `AlterTableDefinitionStatementsEvent` instead of `ext_tables.sql`). Projects that had removed `lia_ctypes` kept a remnant table with this single column, without `uid` or `pid`, which the database compare could not drop. After the update the compare offers to remove the table, once no other extension defines it
+
 ## [3.0.0] - 2026-11-06
 
 ### Breaking changes
